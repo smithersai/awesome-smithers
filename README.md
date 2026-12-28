@@ -23,10 +23,10 @@ Entries favor direct Smithers usage with public evidence: a README, docs page, p
 
 - [Smithers](https://github.com/smithersai/smithers) - The core open-source Smithers repo: engine, scheduler, CLI, gateway, workflow pack, components, docs, examples, and e2e tests.
 - [Smithers docs](https://smithers.sh) - Product docs, component reference, guides, examples, integration docs, and workflow catalog.
-- [Smithers examples folder](https://github.com/smithersai/smithers/tree/main/examples) - 100+ runnable reference workflows in the core repo covering loops, fan-out/fan-in, approvals, gates, evals, ETL, review cycles, retries, and domain automations.
+- [Smithers TUI examples](https://github.com/smithersai/smithers/tree/main/apps/tui/examples) - Runnable examples of a custom agent and a custom terminal interface.
 - [smithers.sh/llms-full.txt](https://smithers.sh/llms-full.txt) - Full documentation bundle in a single file for feeding Smithers docs to LLMs and coding agents.
 - [smithers.sh/mcp](https://smithers.sh/mcp) - Smithers MCP integration docs for connecting agents to the Smithers control plane over the Model Context Protocol.
-- [smthrs npm package](https://www.npmjs.com/package/smthrs) - Published Smithers package and CLI facade for durable coding-agent workflows, Gateway operation, and generated workflow packs. Renamed from `smithers-orchestrator` on 2026-08-01; the old package is frozen at 0.32.0.
+- [smthrs npm package](https://www.jsdelivr.com/package/npm/smthrs) - Published Smithers package and CLI facade for durable coding-agent workflows, Gateway operation, and generated workflow packs. Renamed from `smithers-orchestrator` on 2026-08-01; the old package is frozen at 0.32.0.
 - [Smithers Flows](https://github.com/smithersai/flows) - Unreleased standalone Effect-based durable-execution engine: typed flows, journal-backed execution state, content-addressed activities, capability-checked host effects, synchronization, and time-travel protocols, published as the `@smithers/*` package family.
 - [template-smithers-product](https://github.com/smithersai/template-smithers-product) - Minimal smithers-orchestrator product-service skeleton deployable to Cloudflare Workers, with a JSX workflow definition, a worker entry with health check, and Alchemy infrastructure-as-code.
 - [incur](https://github.com/wevm/incur) - CLI framework for agents and humans that the Smithers CLI is built on (a direct `incur` dependency of the core repo); a great foundation for building agent-friendly command-line tools.
@@ -39,9 +39,8 @@ Entries favor direct Smithers usage with public evidence: a README, docs page, p
 - [Deck](https://github.com/twaldin/deck) - Conversational delivery harness whose `ship` command hands the whole PR pipeline (implementation, adversarial review, GitHub review/CI, merge policy, evidence gates) to a launchd-managed Smithers Gateway on an exactly pinned 0.30.0, with a regression test that keeps the CLI, the pack, and every shell-out on the same version.
 - [JJHub](https://github.com/smithersai/jjhub) - Jujutsu-native software forge with a workflow package that wraps Smithers primitives for triggers, tasks, artifacts, caches, and schema-driven workflow authoring.
 - [paperclip-smithers](https://github.com/smithersai/smithers-paperclip) - Paperclip-style agent work management app built with Smithers Gateway and workflows for routines, approvals, budgets, imports, exports, and plugin jobs.
-- [Runyard](https://github.com/roninjin10/runyard) - Self-hosted control plane for agent runs (formerly Smithers Hub): team-defined capabilities surfaced as Smithers workflows, disposable runners that claim and execute runs, approvals resolvable from Web, API, CLI, MCP, or Telegram, and a `run-smithers` supervising wrapper that gives every long-running goal Smithers-managed lineage, retries, and error-fingerprint-based escalation to a human.
 - [Smithers Workflow Directory](https://www.smithers.directory/) - Community directory for discovering and installing Smithers workflow packs, with published manifests for repositories such as Ralf workflows and Go review workflows.
-- [smithers-directory CLI](https://npmx.dev/package/smithers-directory) - Published CLI for adding Smithers Directory workflow packs by `owner/repo`, with a short `smithers-dir` alias package.
+- [smithers-directory CLI](https://www.jsdelivr.com/package/npm/smithers-directory) - Published CLI for adding Smithers Directory workflow packs by `owner/repo`, with a short `smithers-dir` alias package.
 - [smithers-progress](https://github.com/aviggiano/smithers-progress) - Read-only Codex plugin that visualizes local Smithers workflow runs in a right-side panel: directory picker, run selector, progress summary, workflow graph, and node details.
 - [Smithers TUI](https://github.com/smithersai/tui) - Go terminal interface with seeded Smithers workflows and MCP status handling for Smithers-connected agent sessions.
 - [SmithersGUI](https://github.com/smithersai/gui) - Native macOS app for managing Smithers workflows, agent sessions, terminals, and tickets, with public `.smithers` workflows for ticketing, review, and launch flows.
@@ -102,7 +101,6 @@ Entries favor direct Smithers usage with public evidence: a README, docs page, p
 ## Integrations and Benchmarks
 
 - [BitRouter agent](https://github.com/bitrouter/bitrouter-agent) - CLI wizard for the BitRouter LLM router that ships a Smithers agent adapter as a published `./smithers` subpath and drives a SWE-EVO policy-optimization benchmark as a Smithers workflow, freezing a learned strong/economy route only when every case still resolves and cost per success drops at least 20%.
-- [elizaOS workflow and orchestrator plugins](https://github.com/elizaOS/eliza/tree/develop/plugins/plugin-workflow) - `@elizaos/plugin-workflow` and `plugin-agent-orchestrator` run persisted Smithers workflow modules on `smthrs` 0.34 inside an isolated Bun child process with a native progress-event protocol, wired into the elizaOS UI workflow editor and cloud agent server; the earlier `packages/benchmarks/smithers-adapter` was removed on 2026-08-02.
 - [fable-bench](https://github.com/smithersai/fable-bench) - Smithers benchmark measuring when the `claude-fable-5` model alias stays on Fable versus routes to Opus: one eval-row workflow with live scorers and a saved report, plus a `<Parallel>` fan-out/fan-in suite workflow aggregating model usage, scorer rows, and downgrade rate.
 - [Hermes and Eliza Smithers integration](https://smithers.sh/integrations/hermes) - First-party integration shipped by Smithers rather than third-party adoption: `smithers hermes` installs a Smithers-authored plugin, gateway hook, and MCP server into a local Hermes install (slash commands, status injection, approval buttons), and a `HermesCliAgent` lets a Smithers `Task` drive Hermes back. The plugin source lives in the Smithers repo; `NousResearch/hermes-agent` itself carries no Smithers code, so treat this as a supported agent runtime, not an adopter project.
 - [Pi Smithers extension](https://github.com/bafflestack/pi-smithers-extension) - Pi (pi.dev) package that launches existing input-free Smithers workflows and observes detached runs, waking an idle Pi session for approval requests, human requests, terminal outcomes, and observer degradation without watch-command or sleep polling.
@@ -131,6 +129,8 @@ These projects are not primarily Smithers products, but have public Smithers wor
 - [Tevm](https://github.com/evmts/tevm) - JavaScript-native Ethereum runtime with seeded `.smithers` workflows for implementation, research, review, tickets, and validation loops inside a large production monorepo.
 
 ## Research Notes
+
+The December 2026 link check retired the Runyard and elizaOS plugin listings because their public source links no longer resolved.
 
 This first cut was assembled from:
 
