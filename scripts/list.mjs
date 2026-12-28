@@ -25,7 +25,12 @@ export function checkList(markdown) {
         (siteURL && (!siteName.trim() || !URL.canParse(siteURL)))) {
       throw new Error(`README.md:${i + 1} expected - [Name](https://...) - Description`);
     }
-    const url = new URL(primary).href;
+    const parsed = new URL(primary);
+    // GitHub repository links are case-insensitive. Keep paths on other hosts intact.
+    if (parsed.hostname === "github.com" && /^\/[^/]+\/[^/]+\/?$/.test(parsed.pathname)) {
+      parsed.pathname = parsed.pathname.replace(/\/$/, "").toLowerCase();
+    }
+    const url = parsed.href;
     if (seen.has(url)) {
       throw new Error(`README.md:${i + 1} duplicate ${url} (first on line ${seen.get(url)})`);
     }

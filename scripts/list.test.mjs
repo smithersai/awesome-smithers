@@ -72,3 +72,14 @@ test("benchmark checks only projects and detects a skipped entry", () => {
   verifyProjectCount(markdown, checkList(markdown));
   assert.throws(() => verifyProjectCount(markdown, 1), /Project count differs/);
 });
+
+test("case and trailing slashes cannot hide duplicate GitHub repositories", () => {
+  assert.throws(() => checkList(list([
+    "- [Demo](https://github.com/SmithersAI/Demo) - First.",
+    "- [Same](https://github.com/smithersai/demo/) - Second.",
+  ])), /duplicate.*first on line 3/);
+  assert.equal(checkList(list([
+    "- [A](https://example.org/A) - Upper.",
+    "- [B](https://example.org/a) - Lower.",
+  ])), 2);
+});
