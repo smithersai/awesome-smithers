@@ -58,3 +58,17 @@ Before opening a PR:
 - Keep descriptions factual and concise.
 - Avoid hype words unless they are part of the project's own name.
 - Keep entries alphabetized within each section when practical.
+
+## Offline checks and benchmark
+
+With Node.js 22 or newer, run these from the repository root. No install or network access is needed.
+
+```sh
+node scripts/check-list.mjs
+node --test scripts/list.test.mjs
+node scripts/bench-list.mjs
+```
+
+The check prints the project count or reports a line to fix. It checks the entry format and duplicate primary URLs between **Official** and **Research Notes**. A parenthesized website link is optional. Check link availability separately.
+
+The benchmark reads the actual README once and verifies the count against its external link bullets. It warms up with 100 checks, then reports nine batches of 100 checks as JSON. Compare the median and range in microseconds per README on the same machine, Node version and README hash. Lower is faster. File reads and live link checks are excluded.
