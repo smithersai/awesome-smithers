@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
+import { verifyProjectCount } from "./bench-count.mjs";
 import { checkList } from "./list.mjs";
 
 const list = (entries) => [
@@ -43,4 +44,31 @@ test("rejects malformed entries", () => {
 test("cannot silently skip the entire list", () => {
   assert.throws(() => checkList(list([])), /No projects/);
   assert.throws(() => checkList("## Official"), /headings/);
+});
+
+test("rejects numbered projects after a valid project", () => {
+  for (const marker of ["1.", "  12)"]) {
+    const markdown = list([
+      "- [Project](https://example.org) - An app.",
+      "## Embedded Workflows",
+      "2.0 examples follow.",
+      `${marker} [Alias](https://example.org) - Duplicate.`,
+    ]);
+    assert.throws(() => checkList(markdown), /README.md:6 expected - \[Name\]/);
+    assert.throws(() => verifyProjectCount(markdown, 1), /Project count differs/);
+  }
+});
+
+test("benchmark checks only projects and detects a skipped entry", () => {
+  const markdown = [
+    "- [Introduction](https://example.org/intro)",
+    list([
+      "- [First](https://example.org) - An app.",
+      "## Embedded Workflows",
+      "- [Second](https://example.org/second) - Another app.",
+    ]),
+    "- [Source](https://example.org/source)",
+  ].join("\n");
+  verifyProjectCount(markdown, checkList(markdown));
+  assert.throws(() => verifyProjectCount(markdown, 1), /Project count differs/);
 });

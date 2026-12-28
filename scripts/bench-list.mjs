@@ -2,13 +2,12 @@ import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { performance } from "node:perf_hooks";
+import { verifyProjectCount } from "./bench-count.mjs";
 import { checkList } from "./list.mjs";
 
 const markdown = readFileSync(new URL("../README.md", import.meta.url), "utf8");
-// Count external link bullets independently so a skipped section fails the run.
-const projects = markdown.match(/^- \[[^\]]+\]\(https?:\/\//gm)?.length ?? 0;
-assert.ok(projects > 0);
-assert.equal(checkList(markdown), projects);
+const projects = checkList(markdown);
+verifyProjectCount(markdown, projects);
 
 const runs = 100;
 function batch() {

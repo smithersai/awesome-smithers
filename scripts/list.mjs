@@ -1,7 +1,7 @@
 // A project may also have a parenthesized website link before its description.
 const entry = /^- \[([^\]]+)\]\((https?:\/\/[^\s)]+)\)(?: \(\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)\))? - \S/;
 
-export function checkList(markdown) {
+export function projectRange(markdown) {
   const lines = markdown.split(/\r?\n/);
   const start = lines.indexOf("## Official");
   const end = lines.indexOf("## Research Notes", start + 1);
@@ -9,10 +9,15 @@ export function checkList(markdown) {
     throw new Error("Expected Official and Research Notes headings in README.md");
   }
 
+  return { lines, start, end };
+}
+
+export function checkList(markdown) {
+  const { lines, start, end } = projectRange(markdown);
   const seen = new Map();
   for (let i = start + 1; i < end; i++) {
     const line = lines[i];
-    if (!/^\s*(?:[-*+]|\[)/.test(line)) continue;
+    if (!/^\s*(?:[-*+]|\[|\d+[.)](?=\s|$))/.test(line)) continue;
 
     const match = entry.exec(line);
     const [, name, primary, siteName, siteURL] = match ?? [];

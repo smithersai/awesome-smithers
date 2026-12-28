@@ -16,6 +16,10 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      - name: Test list validator
+        run: node --test scripts/list.test.mjs
+      - name: Validate README projects
+        run: node scripts/check-list.mjs
       - name: Lint Awesome list
         run: npx -y awesome-lint README.md
       - name: Check README links
